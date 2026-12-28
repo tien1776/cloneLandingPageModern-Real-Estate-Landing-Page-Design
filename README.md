@@ -1,71 +1,71 @@
-# LIVLY ? Landing page b?t ??ng s?n cao c?p
+# LIVLY — Landing page bất động sản cao cấp
 
-LIVLY l? landing page gi?i thi?u n?n t?ng b?t ??ng s?n, ???c x?y d?ng b?ng Next.js (App Router) theo phong c?ch t?i gi?n, hi?n ??i, ?u ti?n h?nh ?nh ki?n tr?c v? tr?i nghi?m r? r?ng.
+LIVLY là landing page giới thiệu nền tảng bất động sản, được xây dựng bằng Next.js (App Router) theo phong cách tối giản, hiện đại, ưu tiên hình ảnh kiến trúc và trải nghiệm rõ ràng.
 
-> Ngu?n c?m h?ng thi?t k?: [Livly ? Modern Real Estate Landing Page Design (Dribbble)](https://dribbble.com/shots/28014329-Livly-Modern-Real-Estate-Landing-Page-Design). ??y l? b?n tri?n khai g?c, kh?ng sao ch?p m? ngu?n/t?i s?n ??c quy?n c?a b?n tham chi?u.
+> Nguồn cảm hứng thiết kế: [Livly — Modern Real Estate Landing Page Design (Dribbble)](https://dribbble.com/shots/28014329-Livly-Modern-Real-Estate-Landing-Page-Design). Đây là bản triển khai gốc, không sao chép mã nguồn/tài sản độc quyền của bản tham chiếu.
 
-## C?ng ngh?
+## Công nghệ
 
 - **Next.js 16** (App Router) + **TypeScript**
 - **Tailwind CSS v4**
 - **Framer Motion** (animation)
 - **Lucide React** (icon)
 - **React Hook Form** (validate form)
-- Font: **Manrope** (heading) + **Inter** (body), t?i ?u b?ng `next/font`
+- Font: **Manrope** (heading) + **Inter** (body), tối ưu bằng `next/font`
 
-## T?nh n?ng ch?nh
+## Tính năng chính
 
-- 9 section theo ??ng b? c?c: Header/Nav, Hero, Explore/Categories, Featured Properties, About, Services, Testimonials, Insights, Footer/Contact.
-- T?m ki?m b?t ??ng s?n (location / type / price) ??ng b? query URL.
-- L?c theo danh m?c v? tr?ng th?i (For Sale / For Rent / New Listing), c? tr?ng th?i r?ng.
-- L?u y?u th?ch (favorite) b?ng `localStorage`.
-- Trang chi ti?t b?t ??ng s?n (`/properties/[slug]`) v? b?i vi?t insight (`/insights/[slug]`), trang 404.
-- Slider testimonial, form li?n h? & newsletter c? validate.
-- Responsive (desktop/tablet/mobile), animation nh?, h? tr? `prefers-reduced-motion`.
+- 9 section theo đúng bố cục: Header/Nav, Hero, Explore/Categories, Featured Properties, About, Services, Testimonials, Insights, Footer/Contact.
+- Tìm kiếm bất động sản (location / type / price) đồng bộ query URL.
+- Lọc theo danh mục và trạng thái (For Sale / For Rent / New Listing), có trạng thái rỗng.
+- Lưu yêu thích (favorite) bằng `localStorage`.
+- Trang chi tiết bất động sản (`/properties/[slug]`) và bài viết insight (`/insights/[slug]`), trang 404.
+- Slider testimonial, form liên hệ & newsletter có validate.
+- Responsive (desktop/tablet/mobile), animation nhẹ, hỗ trợ `prefers-reduced-motion`.
 
-## Y?u c?u
+## Yêu cầu
 
-- Node.js 18+ (khuy?n ngh? b?n LTS m?i)
+- Node.js 18+ (khuyến nghị bản LTS mới)
 - npm
 
-## Ch?y d? ?n
+## Chạy dự án
 
 ```bash
-# C?i dependency
+# Cài dependency
 npm install
 
-# Ch?y m?i tr??ng ph?t tri?n
+# Chạy môi trường phát triển
 npm run dev
 
-# Ki?m tra lint + type
+# Kiểm tra lint + type
 npm run lint
 npm run typecheck
 
 # Build production
 npm run build
 
-# Ch?y b?n production
+# Chạy bản production
 npm run start
 ```
 
-M? [http://localhost:3000](http://localhost:3000) ?? xem trang.
+Mở [http://localhost:3000](http://localhost:3000) để xem trang.
 
-## C?u tr?c th? m?c
+## Cấu trúc thư mục
 
 ```text
-app/                  # App Router (layout, page, routes ??ng, globals.css)
+app/                  # App Router (layout, page, routes động, globals.css)
 components/
   layout/             # Header, Footer
-  sections/           # C?c section trang ch?
-  ui/                 # Component t?i s? d?ng (SearchForm, PropertyCard, ...)
-  property/           # Trang chi ti?t b?t ??ng s?n
-  insights/           # Trang chi ti?t b?i vi?t
+  sections/           # Các section trang chủ
+  ui/                 # Component tái sử dụng (SearchForm, PropertyCard, ...)
+  property/           # Trang chi tiết bất động sản
+  insights/           # Trang chi tiết bài viết
 lib/                  # data, types, filters, motion, favorites, navigation
-public/images/        # ?nh local d?ng cho to?n site
+public/images/        # Ảnh local dùng cho toàn site
 ```
 
-## Ghi ch?
+## Ghi chú
 
-- Form li?n h?/newsletter l? **mock ph?a client** (ch?a n?i backend/email service).
-- D? li?u b?t ??ng s?n/b?i vi?t l? d? li?u m?u t?nh trong `lib/data.ts`.
-- ?nh ???c t?i v? v? ph?c v? local t? `public/images/`.
+- Form liên hệ/newsletter là **mock phía client** (chưa nối backend/email service).
+- Dữ liệu bất động sản/bài viết là dữ liệu mẫu tĩnh trong `lib/data.ts`.
+- Ảnh được tải về và phục vụ local từ `public/images/`.
